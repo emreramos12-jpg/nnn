@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emre Ramos — Visual Designer & Videographer</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #14161b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #e5a95c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 13, 16, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text);
+    }
+
+    .portrait-frame {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 36px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .card-link:hover {
+      color: var(--accent);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 36px;
+    }
+
+    .list {
+      list-style: none;
+      color: var(--muted);
+    }
+
+    .list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 600px;
+    }
+
+    .email-link {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid var(--accent);
+      width: fit-content;
+      padding-bottom: 4px;
+    }
+
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">EMRE RAMOS</a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" style="border-top: none;">
+      <div>
+        <div class="eyebrow">Visual Designer &amp; Videographer</div>
+        <h1>Crafting sharp visual systems and atmospheric film stories.</h1>
+        <p class="lead">
+          I design structured brand identities and direct moody, story-driven video work for creators and modern brands.
+        </p>
+        <div class="btn-row">
+          <a href="#work" class="btn btn-primary">Selected Work</a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="portrait-frame">
+        <img
+          src="https://image_generation_content/5396001175824133886"
+          alt="Emre Ramos portrait"
+        />
+      </div>
+    </section>
+
+    <section id="work" class="container">
+      <h2 class="section-title">Selected Work</h2>
+      <p class="section-intro">
+        A curated selection of visual design and short-form video projects focused on mood, pacing, and clarity.
+      </p>
+
+      <div class="projects-grid">
+        <article class="card">
+          <div>
+            <div class="card-meta">Art Direction &amp; Film</div>
+            <h3>Project Title 01</h3>
+            <p>
+              Built a dark, high-contrast visual identity and launch film emphasizing lighting and rhythm.
+            </p>
+          </div>
+          <!-- Replace # with your Vimeo/YouTube or case study link -->
+          <a href="#" class="card-link">Watch Film / View Case &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Brand Identity &amp; Motion</div>
+            <h3>Project Title 02</h3>
+            <p>
+              Developed a cohesive typographic system, visual grid, and social motion assets for a creative brand.
+            </p>
+          </div>
+          <a href="#" class="card-link">View Project &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Cinematography &amp; Edit</div>
+            <h3>Project Title 03</h3>
+            <p>
+              Shot and graded a focused visual story balancing natural shadows, clean framing, and sound design.
+            </p>
+          </div>
+          <a href="#" class="card-link">Watch Film &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="capabilities" class="container">
+      <h2 class="section-title">Capabilities</h2>
+      <p class="section-intro">
+        End-to-end visual direction across static design systems and moving image.
+      </p>
+
+      <div class="two-col">
+        <div>
+          <h3 style="margin-bottom: 12px;">Design</h3>
+          <ul class="list">
+            <li>Brand Identity &amp; Visual Systems</li>
+            <li>Editorial &amp; Digital Layout</li>
+            <li>Art Direction</li>
+            <li>Visual Composition &amp; Typography</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 12px;">Video</h3>
+          <ul class="list">
+            <li>Concept &amp; Shot Framing</li>
+            <li>Cinematography &amp; Lighting</li>
+            <li>Color &amp; Mood</li>
+            <li>Editing &amp; Pacing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2 class="section-title">About</h2>
+      <p class="section-intro" style="margin-bottom: 0;">
+        I’m a designer and videographer working at the intersection of structured visual design and cinematic storytelling. I focus on clean composition, deliberate lighting, and work that feels focused rather than noisy.
+      </p>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="contact-box">
+        <h2 class="section-title" style="margin-bottom: 0;">Let’s Work Together</h2>
+        <p style="color: var(--muted);">
+          Available for select freelance projects, brand visuals, and video commissions.
+        </p>
+        <!-- Replace with your real email address -->
+        <a href="mailto:hello@yourdomain.com" class="email-link">hello@yourdomain.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>&copy; 2026 Emre Ramos. All rights reserved.</div>
+    <div>
+      <a href="#work">Vimeo</a>
+      <a href="#work">Instagram</a>
+      <a href="#contact">LinkedIn</a>
+    </div>
+  </footer>
+</body>
+</html>
